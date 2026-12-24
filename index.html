@@ -211,6 +211,10 @@ body.sl #in{--s:calc(100cqw/1920);--u:calc(var(--s)*4);display:grid;height:100%;
     <div id="end" hidden><label for="en" id="enl" style="margin-top:10px"></label><input id="en" type="number" min="0" max="10" value="1"></div>
     <p class="note" id="offen"></p>
     <div class="row"><button id="chase" class="red">Chase-Karte gezogen!</button></div>
+    <details id="gwd"><summary>Gewinn live öffnen</summary><form id="gwf" autocomplete="off"><p class="note">Öffnet jemand einen verlosten Preis im Stream, zählen die KP daraus für die Welt und für die Ranglisten.<span id="gwl"></span></p>
+      <div class="two"><div><label for="gwn">Gewinner</label><input id="gwn" list="names" maxlength="24"></div><div><label for="gwp">Preis</label><input id="gwp" maxlength="30" placeholder="TTB"></div></div>
+      <div class="two" style="margin-top:10px"><div><label for="gwk" id="gwkl">KP von Booster 1</label><input id="gwk" type="text" inputmode="tel" placeholder="820 oder 120+70+90"></div><div style="align-self:end"><button class="green" style="width:100%">Booster zählen</button></div></div>
+      <p class="note" id="gwo" role="status"></p><div class="row"><button type="button" id="gwz">Fertig geöffnet</button></div></form></details>
     <details id="test"><summary>Zum Testen</summary><div class="row"><button id="spin" class="green">Spin simulieren</button><button id="spin10">10 Spins</button></div>
     <label for="wheel" style="margin-top:12px">Welches Rad?</label><select id="wheel"><option value="n">Normales Rad (119 DE, 126 JP, 2 KOR)</option><option value="z">Zweitmarkt-Rad (79 DE, 166 JP, 2 KOR)</option></select>
     </details>
@@ -280,8 +284,8 @@ const STD={stapel:{safe:4,dkp:2,team:2,boost:3,farbrad:3,risk:3,rocket:3,wild:3,
     ['Sinnoh',['Zweiblattdorf','Ewigwald','Erzelingen','Fleetburg','Jubelstadt','Pokémon Liga']],
     ['Einall',['Avenitia','Ewigenwald','Wendelberg','Marea City','Stratos City','Pokémon Liga']]],
   kgaSpins:10,mioPreis:'Display (DE oder JP)',
-  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200,leiter:2};
-const LABEL={subKP:'Twitch: Welt-KP pro Sub (0 = keine)',bitKP:'Twitch: Welt-KP pro 100 Bits (0 = keine)',radNeu:'Booster-Rad: wieder voll ab so vielen Boostern',ztMin:'Zahltag: Minuten',ztProz:'Zahltag: Rabatt in Prozent',ro10:'Team Rocket: Ziel mit 10 Karten',ro5:'Team Rocket: Ziel mit 5 Karten',roFlucht:'Team Rocket: Kosten der Flucht',ball3:'Pokéball (3 Würfel): Kosten',ball4:'Superball (4 Würfel): Kosten',ball5:'Hyperball (5 Würfel): Kosten',ballM:'Meisterball: Kosten',ar10:'Arena: Ziel mit 10 Karten',ar5:'Arena: Ziel mit 5 Karten',kgaSpins:'KGA: Gratis-Spins für den Gewinner',chase:'KP pro Chase-Karte',bomb:'KP der Farbbombe',bombNeed:'Zuschauer für die Farbbombe',safe:'KP bei „Sichere Punkte“',lotStep:'Eigene KP pro Punkte-Los',dkpBuys:'Doppel-KP: Zahl der neuen Käufe',dkpSpins:'Doppel-KP: doppelte Spins pro Kauf',twLeute:'Teamwork: nötige Zahl verschiedener Käufer',twSpins:'Teamwork: dreifache Spins pro Kauf',boost:'Super Boost Energie: KP pro Energiekarte',twMin:'Minuten für Teamwork',voteSec:'Sekunden pro Abstimmung'};
+  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200,gewLose:0,leiter:2};
+const LABEL={gewLose:'Geöffnete Gewinne: KP geben auch Punkte-Lose (0 = nein, 1 = ja)',subKP:'Twitch: Welt-KP pro Sub (0 = keine)',bitKP:'Twitch: Welt-KP pro 100 Bits (0 = keine)',radNeu:'Booster-Rad: wieder voll ab so vielen Boostern',ztMin:'Zahltag: Minuten',ztProz:'Zahltag: Rabatt in Prozent',ro10:'Team Rocket: Ziel mit 10 Karten',ro5:'Team Rocket: Ziel mit 5 Karten',roFlucht:'Team Rocket: Kosten der Flucht',ball3:'Pokéball (3 Würfel): Kosten',ball4:'Superball (4 Würfel): Kosten',ball5:'Hyperball (5 Würfel): Kosten',ballM:'Meisterball: Kosten',ar10:'Arena: Ziel mit 10 Karten',ar5:'Arena: Ziel mit 5 Karten',kgaSpins:'KGA: Gratis-Spins für den Gewinner',chase:'KP pro Chase-Karte',bomb:'KP der Farbbombe',bombNeed:'Zuschauer für die Farbbombe',safe:'KP bei „Sichere Punkte“',lotStep:'Eigene KP pro Punkte-Los',dkpBuys:'Doppel-KP: Zahl der neuen Käufe',dkpSpins:'Doppel-KP: doppelte Spins pro Kauf',twLeute:'Teamwork: nötige Zahl verschiedener Käufer',twSpins:'Teamwork: dreifache Spins pro Kauf',boost:'Super Boost Energie: KP pro Energiekarte',twMin:'Minuten für Teamwork',voteSec:'Sekunden pro Abstimmung'};
 /* Nasse Farbkante je Ort; die Ortsnamen stehen in STD.regs und lassen sich unter „Regeln ändern“ tauschen */
 const ET=4,rg=(e=0)=>(S.et+e)%ET;/* Reise: Kanto, Johto, Hoenn, Sinnoh. Einall ist Reserve. */
 const REG=['#ffd21f','#36b24a','#f0532d','#1f9be0','#e8439a','#ff8a1f'],ort=r=>S.cfg.regs[rg()][1][r],land=()=>S.cfg.regs[rg()][0],KGA=[10,8,5,2];
@@ -311,7 +315,7 @@ team:['Teamwork','Kaufen genug verschiedene Spieler, bevor die Zeit abläuft, z�
   trainer:['Trainer-Kampf','Einen Umschlag wählen. Jeder legt einen Booster nach Wahl zurück. Der nächste neue Käufer ist der Gegner. Danach werden beide Booster geöffnet, mehr KP gewinnt.']};
 
 const clone=o=>JSON.parse(JSON.stringify(o));
-const fresh=()=>({cfg:clone(STD),kp:0,hit:[],order:[0,1,2,3,4,5],pl:{},last:null,sb:0,tf:{},rk:null,ro:null,zt:0,gt:{},wh:null,wr:null,wq:[],nr:0,ak:0,akl:[],st:[],tw:null,bomb:[],bombed:false,log:[],chat:[],fans:[],queue:[],res:[],alt:{},et:0,no:0,base:0,all:{},seen:{},rl:{},dkp:0,frei:{},ar:null,tr:null,um:[],fz:{},av:{},tt:{},twq:[]});
+const fresh=()=>({cfg:clone(STD),kp:0,hit:[],order:[0,1,2,3,4,5],pl:{},last:null,sb:0,tf:{},rk:null,ro:null,zt:0,gt:{},wh:null,wr:null,wq:[],nr:0,ak:0,akl:[],st:[],tw:null,bomb:[],bombed:false,log:[],chat:[],fans:[],queue:[],res:[],alt:{},et:0,no:0,base:0,all:{},seen:{},rl:{},dkp:0,frei:{},ar:null,tr:null,um:[],fz:{},av:{},tt:{},twq:[],gw:null});
 const demo=()=>{const s=fresh();s.kp=52340;s.hit=[0,1];
   s.pl={'Glurakfan92':{kp:18420,day:4130,u:18420},'MissMauzi':{kp:14260,day:2980,u:4980},'BoosterBen':{kp:9180,day:0,u:2300},'Relaxo_Rudi':{kp:480,day:480,u:480}};
   s.et=s.no=2;s.base=500000;s.all={TaubsiTom:96300,Glurakfan92:88240,MissMauzi:51900,EnteEmil:40150,PummelPaula:33800,SandanSam:27460,BoosterBen:9180,KokowaiKim:8120,MauziMax:5310,RattiRosa:3900,NidoNils:2240,Relaxo_Rudi:480};s.seen={TaubsiTom:1,Glurakfan92:2,MissMauzi:2,EnteEmil:0,PummelPaula:1,SandanSam:0,BoosterBen:2,KokowaiKim:1,MauziMax:0,RattiRosa:1,NidoNils:0,Relaxo_Rudi:2};
@@ -391,11 +395,14 @@ const me=()=>$('who').value.trim().slice(0,24)||'Unbekannt';
 const P=n=>Object.hasOwn(S.pl,n)?S.pl[n]:(S.pl[n]={kp:0,day:0,u:0});
 /* KP gutschreiben: Etappe, Abend, Punkte-Lose, All-Time und gemeinsamer Stand */
 function add(n,x){const q=P(n);q.kp+=x;if(x>0)q.da=1;q.day+=x;q.u=Math.max(0,q.u+x);S.all[n]=Math.max(0,(Object.hasOwn(S.all,n)?S.all[n]:0)+x);S.seen[n]=S.no;S.kp+=x}
+/* Verloster Preis, live geöffnet: Die KP zählen für Welt und Ranglisten, aber ohne Aktionskarten. Punkte-Lose gibt es nur, wenn gewLose an ist. q.g merkt sich diese KP, damit Öffnen allein kein Etappen-Los bringt. */
+function gewinnKP(n,p,x){const q=P(n),u=q.u,da=q.da;add(n,x);if(!(S.cfg.gewLose>0)){q.u=u;q.da=da;q.g=(q.g||0)+x}
+  const g=S.gw&&S.gw.n==n&&S.gw.p==p?S.gw:S.gw={n,p,b:0,k:0};g.b++;g.k+=x;S.res.unshift([n,x,S.id=(S.id||0)+1]);S.res.length=Math.min(3,S.res.length);S.last={n,k:x};say(`${n} öffnet ${p}, Booster ${g.b}: +${F(x)} KP`)}
 /* Nach dem Finale folgt das KGA, bei 1 Million KP ein Zusatzpreis für alle der Reise */
 /* S.queue: Objekte sind Meldungen und erscheinen von selbst. Zahlen (Ziel), 'kga', 'mio' und 'neu' startet die Regie mit dem grünen Knopf. */
 const meldung=()=>S.queue.find(x=>typeof x=='object'),preis=()=>S.queue.filter(x=>typeof x!='object');
 let zielBis=0;
-function check(){const vor=S.hit.length;S.cfg.goals.forEach((g,i)=>{if(S.kp>=g[0]&&!S.hit.includes(i)){S.hit.push(i);S.queue.push(i);S.fz[i]=stand();if(i==5){S.fz.et=et();S.queue.push('kga');if(S.et==ET-1)S.queue.push('mio');S.queue.push('neu')}}});if(S.hit.length>vor){const i=S.hit.at(-1);S.vs=i<5&&orteFrei().length>1;say(`Ziel geschafft: ${F(S.cfg.goals[i][0])} KP, zu gewinnen: ${S.cfg.goals[i][1]}`);const no=S.no,ab=S.hit.length,w=Math.max(0,flugBis-Date.now()),feier=()=>{if(S.no!=no||S.hit.length!=ab||w&&$('pop').open)return;banner('SPLASH!\n'+(i==5?'Etappe':'Ziel')+' geschafft!\n'+S.hit.slice(vor).map(j=>S.cfg.goals[j][1]).join(' + ')+(S.hit.length-vor>1?' werden':' wird')+' verlost!',5000);gross(S.order[i],5000);boom((S.order[i]+.5)*W,330);};/* erst der Flug, dann die Zielmeldung */zielBis=Date.now()+w+5000;clearTimeout(flZ);if(w)flZ=setTimeout(feier,w);else feier();if(i<5)reise(i)}}
+function check(){const vor=S.hit.length;S.cfg.goals.forEach((g,i)=>{if(S.kp>=g[0]&&!S.hit.includes(i)){S.hit.push(i);S.queue.push(i);S.fz[i]=stand();if(i==5){S.fz.et=et();S.fz.g=Object.fromEntries(Object.entries(S.pl).map(([n,q])=>[n,q.g||0]));S.queue.push('kga');if(S.et==ET-1)S.queue.push('mio');S.queue.push('neu')}}});if(S.hit.length>vor){const i=S.hit.at(-1);S.vs=i<5&&orteFrei().length>1;say(`Ziel geschafft: ${F(S.cfg.goals[i][0])} KP, zu gewinnen: ${S.cfg.goals[i][1]}`);const no=S.no,ab=S.hit.length,w=Math.max(0,flugBis-Date.now()),feier=()=>{if(S.no!=no||S.hit.length!=ab||w&&$('pop').open)return;banner('SPLASH!\n'+(i==5?'Etappe':'Ziel')+' geschafft!\n'+S.hit.slice(vor).map(j=>S.cfg.goals[j][1]).join(' + ')+(S.hit.length-vor>1?' werden':' wird')+' verlost!',5000);gross(S.order[i],5000);boom((S.order[i]+.5)*W,330);};/* erst der Flug, dann die Zielmeldung */zielBis=Date.now()+w+5000;clearTimeout(flZ);if(w)flZ=setTimeout(feier,w);else feier();if(i<5)reise(i)}}
 /* Nach der Erfolgsmeldung zieht der Spieler sichtbar zum nächsten Ort. Wartet, bis kein Fenster und keine andere Szene offen ist; Rückgängig bricht ab. */
 let rT=0;function reise(i){clearTimeout(rT);const bis=Date.now()+3e5,no=S.no,f=()=>{if(S.no!=no||!S.hit.includes(i)||S.hit.includes(i+1)||Date.now()>bis)return;if($('pop').open||akt||festS||meldung()||zielBis>Date.now()||$('banner').classList.contains('on'))return void(rT=setTimeout(f,400));
     const j=slot(S.kp)[0];if(j<6)szene('ort',{von:S.order[i],nach:S.order[j],...ortD(j)})};rT=setTimeout(f,5100)}
@@ -581,7 +588,7 @@ $('pop').addEventListener('close',()=>{if(STREAM)return;RAD=null;SZ=null;sende()
 /* Lose bei jedem Ziel: 1 Dauer-Los für alle, die jemals mitgespielt haben, 1 Etappen-Los für die laufende Etappe, dazu 1 Punkte-Los je angefangene lotStep KP. u sind die KP, für die es Punkte-Lose gibt.
    Ist ein Ziel erreicht, hält S.fz[Ziel] den Stand u aller Mitspieler fest, S.fz.et beim letzten Ziel die Etappen-Rangliste.
    Wer gewinnt, fällt auf die nächste niedrigere Loszahl. Was nach dem Ziel gesammelt wurde, bleibt obendrauf. */
-const pLose=u=>Math.ceil(Math.max(0,u)/S.cfg.lotStep),dabei=q=>q.kp>0||!!q.da,lots=q=>dabei(q)?2+pLose(q.u):0;
+const pLose=u=>Math.ceil(Math.max(0,u)/S.cfg.lotStep),dabei=q=>q.kp>(q.g||0)||!!q.da,lots=q=>dabei(q)?2+pLose(q.u):0;
 const stand=()=>Object.fromEntries(Object.entries(S.pl).filter(x=>dabei(x[1])).map(([n,q])=>[n,Math.max(0,q.u)])),standLeer=i=>!!S.fz[i]&&!Object.keys(S.fz[i]).length,topfStand=i=>S.fz[i]&&!standLeer(i)?S.fz[i]:stand();
 function zurueckfallen(i,w){const z=topfStand(i);if(!Object.hasOwn(z,w)||!Object.hasOwn(S.pl,w))return null;
   const q=S.pl[w],a=lots(q),unter=Object.values(z).filter(u=>pLose(u)<pLose(z[w])),d=z[w]-(unter.length?Math.max(...unter):0);/* niemand darunter: nur Dauer-Los und Etappen-Los bleiben */
@@ -606,11 +613,12 @@ function los(i){const c=S.cfg,mal=(n,k)=>Array(k).fill(n);
   if(i=='mio'){const z={...S.rl};for(const[n]of etZiel())z[n]=(Object.hasOwn(z,n)?z[n]:0)+1;return['1 Million KP!','Alle Mitspieler der Reise haben ein Los pro gespielter Etappe.',c.mioPreis,Object.entries(z).flatMap(([n,k])=>mal(n,k))]}
   const[k,pr]=c.goals[i],pot=topf(i);return[i==5?land()+' ist bunt!':`${F(k)} KP geschafft!`,`Im Topf sind ${pot.length} Lose${(k=>k?`, davon ${k} ${k==1?'Dauer-Los':'Dauer-Lose'} von früheren Mitspielern`:'')(exe(topfStand(i)).length)}. Es zählt der Stand beim Erreichen des Ziels.`,pr,pot]}
 function weiter(){const c=S.cfg,z=c.goals[5][0],o={...S,alt:{...S.alt},rl:{...S.rl}},buys=Object.entries(S.pl).filter(x=>x[1].buy).map(([n,q])=>[n,q.buy]),sps=Object.entries(S.pl).filter(x=>offen(x[1])).map(([n,q])=>[n,q.sp]);
+  const gv=S.fz.g||{},ga=S.pl,gn=(n,k)=>Math.min(k,Math.max(0,(ga[n]&&ga[n].g||0)-(Object.hasOwn(gv,n)?gv[n]:0)));/* KP aus Gewinnen, die nach dem Finale geöffnet wurden */
   const neu=S.fz.et?et().map(([n,k])=>[n,k-(S.fz.et.find(x=>x[0]==n)||[0,0])[1]]).filter(x=>x[1]>0):[];
   for(const n of new Set([...etZiel().map(x=>x[0]),...(S.fz.et?[]:Object.keys(stand()))])){o.alt[n]=alt(n)+1;o.rl[n]=(Object.hasOwn(o.rl,n)?o.rl[n]:0)+1}
   const[mq,mav]=mitnehmen(),ende=S.et==ET-1,tage=Object.entries(S.pl).filter(x=>x[1].day>0).map(([n,q])=>[n,q.day]);
-  S={...fresh(),cfg:c,alt:o.alt,rl:ende?{}:o.rl,et:ende?0:S.et+1,no:S.no+1,wh:S.wh,wr:S.wr,wq:S.wq,nr:S.nr,ak:S.ak,akl:S.akl,base:ende?0:S.base+Math.min(S.kp,z),kp:Math.max(0,S.kp-z),all:S.all,seen:S.seen,dkp:S.dkp,sb:S.sb,tf:S.tf,rk:S.rk,ro:S.ro,zt:S.zt,st:S.st,tw:S.tw,bomb:S.bomb,bombed:S.bombed,fans:S.fans,chat:S.chat,log:S.log,id:S.id,frei:S.frei,ar:S.ar,tr:S.tr,um:S.um,queue:mq,av:mav,tt:S.tt,twq:S.twq};
-  for(const[n,d]of tage)P(n).day=d;for(const[n,k]of neu)P(n).kp=P(n).u=k;for(const[n,y]of buys)P(n).buy=y;for(const[n,y]of sps)P(n).sp=y;
+  S={...fresh(),cfg:c,alt:o.alt,rl:ende?{}:o.rl,et:ende?0:S.et+1,no:S.no+1,wh:S.wh,wr:S.wr,wq:S.wq,nr:S.nr,ak:S.ak,akl:S.akl,base:ende?0:S.base+Math.min(S.kp,z),kp:Math.max(0,S.kp-z),all:S.all,seen:S.seen,dkp:S.dkp,sb:S.sb,tf:S.tf,rk:S.rk,ro:S.ro,zt:S.zt,st:S.st,tw:S.tw,bomb:S.bomb,bombed:S.bombed,fans:S.fans,chat:S.chat,log:S.log,id:S.id,frei:S.frei,ar:S.ar,tr:S.tr,um:S.um,queue:mq,av:mav,tt:S.tt,twq:S.twq,gw:S.gw};
+  for(const[n,d]of tage)P(n).day=d;for(const[n,k]of neu){const q=P(n);q.kp=k;q.g=gn(n,k);q.u=k-q.g}for(const[n,y]of buys)P(n).buy=y;for(const[n,y]of sps)P(n).sp=y;
   shown=0;if(vote&&vote.orte){vote=null;uSave()}say(ende?'Eine neue Reise beginnt':`Etappe ${S.et+1} beginnt: ${land()}`);{const j=Math.min(5,slot(S.kp)[0]);clearTimeout(rT);szene('ort',{neu:true,et:S.et+1,von:S.order[j],nach:S.order[j],w:[...new Set([me(),...rang(S.all).map(x=>x[0])])].slice(0,3),...ortD(j)})}cfg();done()}
 function etappeFragen(){const n=preis().filter(x=>x!='neu').length,e=S.et==ET-1;pop('Nächste Etappe?',`Weiter geht es nach ${S.cfg.regs[rg(1)][0]}.${n?` ${n==1?'Eine offene Verlosung bleibt':n+' offene Verlosungen bleiben'} mit dem jetzigen Lostopf erhalten. Du startest sie später mit dem grünen Knopf.`:''}`,'',[[e?'Neue Reise starten':'Etappe starten',()=>{mark();weiter()}],['Abbrechen']])}
 function next(){if(STREAM||!frei||$('pop').open)return;const i=meldung(),w=zielBis-Date.now();if(i&&w>0)return void setTimeout(next,w+50);if(i){S.queue.splice(S.queue.indexOf(i),1);save();draw();pop(i.t,i.x,i.g,[['Weiter']])}}
@@ -620,7 +628,7 @@ function verlosung(){if(STREAM||!frei||$('pop').open)return;const i=preis()[0];i
   const end=()=>{S.queue.splice(S.queue.indexOf(i),1);save();draw()};
   setTimeout(()=>{if($('pop').open&&$('pt').textContent==t)ausQ=true},0);
   if(!pot.length)return pop(t,`Preis: ${pr}. Noch hat niemand ein Los. Die Verlosung wartet, bis der erste Spieler dabei ist.`,'',[['Später']]);
-  return ziehung(t,pr,x,pot,w=>{mark();if(i=='kga'||istAv(i)&&S.av[i].art=='kga')S.frei[w]=(Object.hasOwn(S.frei,w)?S.frei[w]:0)+S.cfg.kgaSpins;if(typeof i=='number'){const v=zurueckfallen(i,w);if(v){const y=v[0]>v[1]?`${v[0]} Lose, jetzt ${v[1]}`:`${v[1]==1?'1 Los bleibt':`Alle ${v[1]} Lose bleiben`}`;say(`${w}: ${y}`);banner(`${w} gewinnt!\n${y}`,5000)}else banner(`${w} gewinnt!\n${pr}`,5000)}else{if(istAv(i))altFallen(i,w);banner(`${w} gewinnt!\n${pr}`,5000)}end()})}
+  return ziehung(t,pr,x,pot,w=>{mark();if(i!='kga'&&!(istAv(i)&&S.av[i].art=='kga')&&!(S.gw&&S.gw.b))S.gw={n:w,p:pr,b:0,k:0};if(i=='kga'||istAv(i)&&S.av[i].art=='kga')S.frei[w]=(Object.hasOwn(S.frei,w)?S.frei[w]:0)+S.cfg.kgaSpins;if(typeof i=='number'){const v=zurueckfallen(i,w);if(v){const y=v[0]>v[1]?`${v[0]} Lose, jetzt ${v[1]}`:`${v[1]==1?'1 Los bleibt':`Alle ${v[1]} Lose bleiben`}`;say(`${w}: ${y}`);banner(`${w} gewinnt!\n${y}`,5000)}else banner(`${w} gewinnt!\n${pr}`,5000)}else{if(istAv(i))altFallen(i,w);banner(`${w} gewinnt!\n${pr}`,5000)}end()})}
 /* Sichtbare Auslosung. L = Einträge {n Name, k Lose, f Farbe}; F_ = Felder [Eintrag, Zahl der Teilfelder].
    Direkt: Feldgröße = Lose, das getroffene Feld gewinnt.
    Last Person Standing: Jeder Treffer nimmt genau ein Los aus dem Rad. Wer als Letzter noch Lose hat, gewinnt; die Chance bleibt Lose / alle Lose. */
@@ -799,7 +807,7 @@ function draw(){const c=S.cfg,[n]=slot(S.kp),g=c.goals[n],a=n?c.goals[n-1][0]:0;
   $('status').innerHTML=st.join('');uBild();
   const l=S.res[0],row=([n,k])=>`<li><span>${esc(n)}</span><span>${F(k)}</span></li>`;
   $('pl').textContent=w;$('pk').textContent=l&&l[0]==w?`+${F(l[1])} KP`:'ist dran!';$('pi').textContent=`${l&&l[0]==w&&q.sp?`Spin ${q.sp.i} von ${q.sp.z}, heute`:'Heute'} ${F(q.day)} KP, ${lots(q)} ${lots(q)==1?'Los':'Lose'}`;if(l&&l[0]==w&&q.sp&&q.sp.of>1)$('pi').textContent=`Spin ${q.sp.i}/${q.sp.z}: ${q.sp.v.join(' + ')}${offen(q)?' + ?':''}${q.sp.m!=1?', x'+q.sp.m:''}`;
-  $('l1').innerHTML=S.res.map(row).join('');tafel();
+  gwZeig();$('l1').innerHTML=S.res.map(row).join('');tafel();
   $('blab').textContent=S.bombed?'Farbbombe für heute gezündet':`Farbbombe: ${S.bomb.length} von ${c.bombNeed} Zuschauern`;$('bm').style.width=Math.min(100,(S.bombed?1:S.bomb.length/c.bombNeed)*100)+'%';
   $('log').innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('');$('blm').value=S.cfg.blasen;$('chat').innerHTML=S.chat.map(([a,t])=>`<li><span><b>${esc(a)}</b> ${esc(t)}</span>${S.cfg.blasen=='aus'?'':'<button type="button">Zeigen</button>'}</li>`).join('')||'<li>Noch keine Nachrichten</li>';
   const pl=Object.entries(S.pl).sort((x,y)=>y[1].kp-x[1].kp);
@@ -835,12 +843,18 @@ const act=(id,f)=>$(id).addEventListener('click',()=>{mark();f()});
 $('cards').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){$('cardnote').textContent=CARDS[k][1];mark();vorher=undo.at(-1);if(S.ak>0)S.ak--;KN=S.akl.shift()||null;card(k);if(!$('pop').open)vorher=undo.at(-1)}});
 
 /* Feld versteht auch „120+70+90“ und rechnet die Karten eines Boosters zusammen */
+let gwS='';const gwZahl=()=>{const g=S.gw,b=g&&g.n==$('gwn').value.trim()&&g.p==($('gwp').value.trim()||'Gewinn')?g.b:0;$('gwkl').textContent='KP von Booster '+(b+1);$('gwl').textContent=b?` ${g.n}, ${g.p}: bisher ${b} Booster mit ${F(g.k)} KP.`:''};
+const gwZeig=()=>{const g=S.gw,j=g?g.n+'|'+g.p:'';if(j!=gwS){gwS=j;if(g){$('gwn').value=g.n;$('gwp').value=g.p}}$('gwz').hidden=!g;gwZahl()};
 const summe=t=>{t=t.trim();if(!/^[\d.]+([\s+]+[\d.]+)*\+?$/.test(t))return 0;return t.split(/[\s+]+/).filter(Boolean).reduce((s,x)=>s+(+x.replace(/\./g,'')||0),0)};
 const enter=()=>{const v=summe($('kp').value);if(!(v>0)||v>99999){$('offen').textContent='Bitte KP als Zahl eintragen, zum Beispiel 820 oder 120+70+90.';$('kp').focus();return}
   {const w=wahlFehlt(me());if(w)return wahlFragen(me(),w,()=>setTimeout(enter,0))}
   if(tippOffen(me()))return aufloesen(()=>setTimeout(enter,0));
   mark();const n=me(),k=booster(n,v,+$('anz').value,energie(n)?Math.min(10,Math.max(0,Math.round(+$('en').value||0))):0),o=P(n).sp;$('kp').value='';$('en').value=1;if(!offen(P(n)))$('anz').value='1';banner('+'+F(k)+' KP');splash(...here(),45);done();if(o.of>1&&!meldung())$('kp').focus()};
 $('kp').addEventListener('input',()=>draw());$('ka').onchange=()=>draw();
+$('gwf').onsubmit=e=>{e.preventDefault();const n=$('gwn').value.trim().slice(0,24),p=$('gwp').value.trim()||'Gewinn',v=summe($('gwk').value),f=(t,i)=>{$('gwo').textContent=t;$(i).focus()};
+  if(!n)return f('Bitte den Gewinner eintragen.','gwn');if(!(v>0)||v>99999)return f('Bitte KP als Zahl eintragen, zum Beispiel 820 oder 120+70+90.','gwk');
+  $('gwo').textContent='';mark();gewinnKP(n,p,v);$('gwk').value='';banner(`${n} öffnet ${p}\n+${F(v)} KP`);splash(...here(),45);done();if(!meldung())$('gwk').focus()};
+$('gwn').oninput=$('gwp').oninput=()=>gwZahl();$('gwz').onclick=()=>{mark();S.gw=null;$('gwn').value=$('gwp').value=$('gwk').value='';done(true)};
 $('add').onclick=enter;$('kp').addEventListener('keydown',e=>e.key=='Enter'&&enter());
 act('chase',()=>{doChase(me());done()});
 act('spin',()=>{if(offen(P(me())))return pop('Spin noch offen','Trag zuerst die restlichen Booster ein.','',[['Alles klar']]);const c0=S.kp,[k,a,b]=spin(me());if(S.kp-c0==k)banner((b>1?b+' Booster! ':'')+'+'+F(k)+' KP');splash(...here(),30+b*25);done();
