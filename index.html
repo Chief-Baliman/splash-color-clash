@@ -277,14 +277,14 @@ let calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Regeln: alles hier ist leicht änderbar ---------- */
 const STD={stapel:{safe:4,dkp:2,team:2,boost:3,farbrad:3,risk:3,rocket:3,wild:3,special:2,arena:1,zahltag:1,trainer:0,wahl:0},
-  goals:[[15000,'Mini-Tin'],[40000,'3er-Blister'],[85000,'ex-Kollektion'],[125000,'Booster-Bundle'],[175000,'TTB'],[250000,'Display']],
+  goals:[[15000,'Mini-Tin'],[40000,'3er-Blister'],[85000,'Tin'],[125000,'ex-Kollektion'],[175000,'TTB'],[250000,'Display']],
   regs:[['Kanto',['Alabastia','Vertania-Wald','Marmoria City','Orania City','Saffronia City','Indigo Plateau']],
     ['Johto',['Neuborkia','Steineichenwald','Ebenholz City','Oliviana City','Dukatia City','Silberberg']],
     ['Hoenn',['Wurzelheim','Blütenburgwald','Metarost City','Graphitport City','Malvenfroh City','Prachtpolis City']],
     ['Sinnoh',['Zweiblattdorf','Ewigwald','Erzelingen','Fleetburg','Jubelstadt','Pokémon Liga']],
     ['Einall',['Avenitia','Ewigenwald','Wendelberg','Marea City','Stratos City','Pokémon Liga']]],
   kgaSpins:10,mioPreis:'Display (DE oder JP)',
-  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200,gewLose:0,leiter:2};
+  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200,gewLose:0,leiter:3};
 const LABEL={gewLose:'Geöffnete Gewinne: KP geben auch Punkte-Lose (0 = nein, 1 = ja)',subKP:'Twitch: Welt-KP pro Sub (0 = keine)',bitKP:'Twitch: Welt-KP pro 100 Bits (0 = keine)',radNeu:'Booster-Rad: wieder voll ab so vielen Boostern',ztMin:'Zahltag: Minuten',ztProz:'Zahltag: Rabatt in Prozent',ro10:'Team Rocket: Ziel mit 10 Karten',ro5:'Team Rocket: Ziel mit 5 Karten',roFlucht:'Team Rocket: Kosten der Flucht',ball3:'Pokéball (3 Würfel): Kosten',ball4:'Superball (4 Würfel): Kosten',ball5:'Hyperball (5 Würfel): Kosten',ballM:'Meisterball: Kosten',ar10:'Arena: Ziel mit 10 Karten',ar5:'Arena: Ziel mit 5 Karten',kgaSpins:'KGA: Gratis-Spins für den Gewinner',chase:'KP pro Chase-Karte',bomb:'KP der Farbbombe',bombNeed:'Zuschauer für die Farbbombe',safe:'KP bei „Sichere Punkte“',lotStep:'Eigene KP pro Punkte-Los',dkpBuys:'Doppel-KP: Zahl der neuen Käufe',dkpSpins:'Doppel-KP: doppelte Spins pro Kauf',twLeute:'Teamwork: nötige Zahl verschiedener Käufer',twSpins:'Teamwork: dreifache Spins pro Kauf',boost:'Super Boost Energie: KP pro Energiekarte',twMin:'Minuten für Teamwork',voteSec:'Sekunden pro Abstimmung'};
 /* Nasse Farbkante je Ort; die Ortsnamen stehen in STD.regs und lassen sich unter „Regeln ändern“ tauschen */
 const ET=4,rg=(e=0)=>(S.et+e)%ET;/* Reise: Kanto, Johto, Hoenn, Sinnoh. Einall ist Reserve. */
@@ -321,7 +321,7 @@ const demo=()=>{const s=fresh();s.kp=52340;s.hit=[0,1];
   s.et=s.no=2;s.base=500000;s.all={TaubsiTom:96300,Glurakfan92:88240,MissMauzi:51900,EnteEmil:40150,PummelPaula:33800,SandanSam:27460,BoosterBen:9180,KokowaiKim:8120,MauziMax:5310,RattiRosa:3900,NidoNils:2240,Relaxo_Rudi:480};s.seen={TaubsiTom:1,Glurakfan92:2,MissMauzi:2,EnteEmil:0,PummelPaula:1,SandanSam:0,BoosterBen:2,KokowaiKim:1,MauziMax:0,RattiRosa:1,NidoNils:0,Relaxo_Rudi:2};
   s.log=['Beispielstand geladen: 52.340 KP in Etappe 3'];s.fans=['karpadorKarl','sammelSusi','nachtara_x'].map((n,i)=>({n,x:182+i*224,on:i<2}));s.bomb=['karpadorKarl','sammelSusi'];s.alt={Glurakfan92:2,MissMauzi:1,TaubsiTom:2,EnteEmil:1,PummelPaula:1,SandanSam:1,KokowaiKim:1,MauziMax:1,RattiRosa:1,NidoNils:1};s.rl={...s.alt};s.res=[['Glurakfan92',1730],['MissMauzi',820],['Relaxo_Rudi',480]];return s};
 /* Fehlende Regeln ergänzen. Alte Spielstände bekommen einmalig die Preisleiter mit nur einer TTB, außer das Ziel ist schon geschafft oder der Preis war von Hand geändert. */
-function regeln(){const c=S.cfg,n={...clone(STD),...c};if(c.leiter!=2){[[2,85000,'TTB'],[3,125000,'3er-Blister']].forEach(([i,k,p])=>{if(n.goals[i][0]==k&&n.goals[i][1]==p&&!S.hit.includes(i))n.goals[i][1]=STD.goals[i][1]});n.leiter=2}S.cfg=n}
+function regeln(){const c=S.cfg,n={...clone(STD),...c};if(c.leiter!=3){(c.leiter==2?[[2,85000,'ex-Kollektion'],[3,125000,'Booster-Bundle']]:[[2,85000,'TTB'],[3,125000,'3er-Blister']]).forEach(([i,k,p])=>{if(n.goals[i][0]==k&&n.goals[i][1]==p&&!S.hit.includes(i))n.goals[i][1]=STD.goals[i][1]});n.leiter=3}S.cfg=n}
 const KEY='fgg-proto-1';
 let frei=false,S,undo=[],wheel=[],vote=null,auto=0,shown=0,lv=[0,0,0,0,0,0],anim=0;
 /* Rolle dieses Geräts: Die Adresse mit ?stream zeigt nur an, alles andere ist die Regie */
