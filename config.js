@@ -9,3 +9,5 @@ window.SPLASH_FIREBASE = {
   messagingSenderId: '897644900597',
   appId: '1:897644900597:web:6275adfe44e284a4de55bc'
 };
+/* Client-ID der Twitch-Anwendung, ebenfalls öffentlich. Ein Client-Secret wird nicht gebraucht und gehört nie hierher. */
+window.SPLASH_TWITCH = '9sv8ahjgn08ps9yh60ucekmkt6d3or';

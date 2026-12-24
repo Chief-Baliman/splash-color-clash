@@ -167,6 +167,10 @@ body.sl #in{--s:calc(100cqw/1920);--u:calc(var(--s)*4);display:grid;height:100%;
 .sl.solo #pop{margin-left:max(8px,calc(31vw - 260px))}.solo #pop::backdrop{background:none}
 @media(hover:hover){.sl #back:not(:focus-visible){opacity:0}.sl #stage:hover #back{opacity:.8}}
 @media(prefers-reduced-motion:reduce){.sl.big #world{animation:none}}
+#tws{margin:0 0 8px;font-weight:700}#tws::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;background:#9aa0ab}#tws.ok::before{background:#16a34a}#tws.warte::before{background:#ffd21f}#tws.neu::before{background:#e02f2f}#twz{display:none}#fans .neu{animation:laufn 2.6s linear both}@keyframes laufn{from{left:-4%}}
+.sl #twz:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--s)*20);margin:0;padding-top:calc(var(--s)*12);border-top:calc(var(--s)*3) solid #6d86d8}.sl #panel:has(#status span:not(.top):nth-child(3)) #twz{display:none!important}#twz div{min-width:0}#twz dt{font:400 calc(var(--s)*24)/1 "VT323",ui-monospace,monospace;color:#1746c7}#twz dd{margin:0;font:400 calc(var(--s)*32)/1.1 "VT323",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#twt{position:absolute;z-index:3;left:50%;top:36%;transform:translateX(-50%);display:none;width:max-content;max-width:92%;padding:.5em .8em;text-align:center;background:#fbfaf0;color:#1b1b26;border:max(2px,.14em) solid #1b1b26;box-shadow:0 0 0 max(2px,.14em) #ffd21f;font:400 clamp(11px,1.5vw,18px)/1.3 "Press Start 2P",ui-monospace,monospace;pointer-events:none}#twt.on{display:block;animation:blase .25s steps(4)}#twt.follow{box-shadow:0 0 0 max(2px,.14em) #6cc4f5}#twt.cheer{box-shadow:0 0 0 max(2px,.14em) #e8439a}#twt b{font-weight:400;display:block;overflow-wrap:anywhere}#twt span{display:block;color:#b01c3c;margin-top:.3em}
+.sl #twt{left:calc(var(--s)*600);max-width:calc(var(--s)*1120);font-size:calc(var(--s)*28);top:22%}.sl.big #twt{font-size:calc(var(--s)*40)}#world:has(#banner.on)>#twt{visibility:hidden}
 #login{width:min(400px,92vw);border:3px solid var(--ink);padding:24px;background:var(--bg);color:var(--ink)}#login::backdrop{background:#10235cf2}#lform{display:grid;gap:10px}#lf{margin:0;color:#e02f2f;font-weight:700;min-height:1.5em}
 </style>
 </head>
@@ -179,8 +183,8 @@ body.sl #in{--s:calc(100cqw/1920);--u:calc(var(--s)*4);display:grid;height:100%;
   </div>
   <div id="cards-cam" class="cam"><div id="demo"><i></i><i></i><i></i></div><b>Kartenkamera</b></div>
   <div id="face-cam" class="cam"><canvas id="fc" width="80" height="45"></canvas><b>Facecam</b></div>
-  <div id="panel"><div id="turn"><span id="pl"></span><strong id="pk"></strong><span id="pi"></span></div><div id="lists"><div><b>Letzte Spins</b><ol id="l1"></ol></div><div><b id="l2t">Heute vorne</b><ol id="l2"></ol></div></div></div>
-  <div id="world"><div id="pan"><canvas id="cv" width="400" height="165" role="img" aria-label="Pixel-Landschaft, die Stück für Stück bunt wird"></canvas><canvas id="fx" width="400" height="165"></canvas><div id="fans"></div><div id="blasen" aria-live="off"></div></div><div id="orte" aria-label="Orte auf der Karte"></div><div id="status"></div><div id="umf" hidden></div><div id="banner" aria-live="polite"></div><button id="back">Regie zeigen</button></div>
+  <div id="panel"><div id="turn"><span id="pl"></span><strong id="pk"></strong><span id="pi"></span></div><div id="lists"><div><b>Letzte Spins</b><ol id="l1"></ol></div><div><b id="l2t">Heute vorne</b><ol id="l2"></ol></div></div><dl id="twz" hidden></dl></div>
+  <div id="world"><div id="pan"><canvas id="cv" width="400" height="165" role="img" aria-label="Pixel-Landschaft, die Stück für Stück bunt wird"></canvas><canvas id="fx" width="400" height="165"></canvas><div id="fans"></div><div id="blasen" aria-live="off"></div></div><div id="orte" aria-label="Orte auf der Karte"></div><div id="status"></div><div id="umf" hidden></div><div id="twt" aria-live="polite"></div><div id="banner" aria-live="polite"></div><button id="back">Regie zeigen</button></div>
   <button id="tonan" type="button" hidden>Klick für Ton</button>
   <div id="warte">Warte auf die Regie</div>
   <div id="szene" hidden><canvas width="240" height="120" aria-hidden="true"></canvas><button id="szx" type="button" aria-label="Szene beenden" title="Szene beenden">✕</button><div id="sbox"><b id="st"></b><p id="sx"></p><div id="sk" class="kacheln"></div></div></div>
@@ -225,8 +229,15 @@ body.sl #in{--s:calc(100cqw/1920);--u:calc(var(--s)*4);display:grid;height:100%;
       <button class="blue">Umfrage starten</button><p class="note" id="un" role="status"></p><button type="button" id="vote">Über den nächsten Ort abstimmen lassen</button></form>
     <div id="ulauf" hidden><p id="ult"></p><ul id="ull"></ul><div class="row"><button type="button" id="uend" class="blue">Jetzt auswerten</button><button type="button" id="ulos" class="blue">Gleichstand auslosen</button><button type="button" id="uzu">Abbrechen</button></div></div>
   </section>
+  <section data-tab="chat" id="twsec">
+    <h2>Twitch</h2>
+    <p id="tws" role="status"></p><div class="row"><button type="button" id="twan" class="blue" hidden>Mit Twitch verbinden</button><button type="button" id="twab" hidden>Verbindung trennen</button></div>
+    <p class="note">Bitte nur auf einem Gerät verbinden, sonst zählen Subs und Cheers doppelt.</p>
+    <details><summary>Anzeige von Hand ändern</summary><label for="tt-f">Letzter Follower</label><input id="tt-f" maxlength="40"><label for="tt-s">Letzter Sub</label><input id="tt-s" maxlength="40"><label for="tt-c">Letzter Cheer</label><input id="tt-c" maxlength="40"></details>
+    <details><summary>Zum Testen</summary><p class="note">Zählt wie echt, die KP kommen wirklich dazu.</p><div class="row"><button type="button" data-tw="follow">Follower</button><button type="button" data-tw="sub">Sub</button><button type="button" data-tw="gift">5 Subs verschenkt</button><button type="button" data-tw="cheer">500 Bits</button></div></details>
+  </section>
   <section data-tab="chat">
-    <h2>Chat (simuliert)</h2>
+    <h2 id="chh">Chat (simuliert)</h2>
     <label id="blab"></label><div class="meter"><i id="bm"></i></div>
     <div class="two"><input id="msg" aria-label="Chat-Nachricht" placeholder="Splash" maxlength="60"><button id="send">Als Zuschauer senden</button></div>
     <div class="row"><button id="auto">Chat laufen lassen</button></div>
@@ -253,6 +264,7 @@ body.sl #in{--s:calc(100cqw/1920);--u:calc(var(--s)*4);display:grid;height:100%;
 <script src="js/klang.js"></script>
 <script src="config.js"></script>
 <script src="js/netz.js"></script>
+<script src="js/twitch.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),F=n=>Math.round(n).toLocaleString('de-DE'),R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
@@ -268,8 +280,8 @@ const STD={stapel:{safe:4,dkp:2,team:2,boost:3,farbrad:3,risk:3,rocket:3,wild:3,
     ['Sinnoh',['Zweiblattdorf','Ewigwald','Erzelingen','Fleetburg','Jubelstadt','Pokémon Liga']],
     ['Einall',['Avenitia','Ewigenwald','Wendelberg','Marea City','Stratos City','Pokémon Liga']]],
   kgaSpins:10,mioPreis:'Display (DE oder JP)',
-  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto'};
-const LABEL={radNeu:'Booster-Rad: wieder voll ab so vielen Boostern',ztMin:'Zahltag: Minuten',ztProz:'Zahltag: Rabatt in Prozent',ro10:'Team Rocket: Ziel mit 10 Karten',ro5:'Team Rocket: Ziel mit 5 Karten',roFlucht:'Team Rocket: Kosten der Flucht',ball3:'Pokéball (3 Würfel): Kosten',ball4:'Superball (4 Würfel): Kosten',ball5:'Hyperball (5 Würfel): Kosten',ballM:'Meisterball: Kosten',ar10:'Arena: Ziel mit 10 Karten',ar5:'Arena: Ziel mit 5 Karten',kgaSpins:'KGA: Gratis-Spins für den Gewinner',chase:'KP pro Chase-Karte',bomb:'KP der Farbbombe',bombNeed:'Zuschauer für die Farbbombe',safe:'KP bei „Sichere Punkte“',lotStep:'Eigene KP pro Punkte-Los',dkpBuys:'Doppel-KP: Zahl der neuen Käufe',dkpSpins:'Doppel-KP: doppelte Spins pro Kauf',twLeute:'Teamwork: nötige Zahl verschiedener Käufer',twSpins:'Teamwork: dreifache Spins pro Kauf',boost:'Super Boost Energie: KP pro Energiekarte',twMin:'Minuten für Teamwork',voteSec:'Sekunden pro Abstimmung'};
+  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200};
+const LABEL={subKP:'Twitch: Welt-KP pro Sub (0 = keine)',bitKP:'Twitch: Welt-KP pro 100 Bits (0 = keine)',radNeu:'Booster-Rad: wieder voll ab so vielen Boostern',ztMin:'Zahltag: Minuten',ztProz:'Zahltag: Rabatt in Prozent',ro10:'Team Rocket: Ziel mit 10 Karten',ro5:'Team Rocket: Ziel mit 5 Karten',roFlucht:'Team Rocket: Kosten der Flucht',ball3:'Pokéball (3 Würfel): Kosten',ball4:'Superball (4 Würfel): Kosten',ball5:'Hyperball (5 Würfel): Kosten',ballM:'Meisterball: Kosten',ar10:'Arena: Ziel mit 10 Karten',ar5:'Arena: Ziel mit 5 Karten',kgaSpins:'KGA: Gratis-Spins für den Gewinner',chase:'KP pro Chase-Karte',bomb:'KP der Farbbombe',bombNeed:'Zuschauer für die Farbbombe',safe:'KP bei „Sichere Punkte“',lotStep:'Eigene KP pro Punkte-Los',dkpBuys:'Doppel-KP: Zahl der neuen Käufe',dkpSpins:'Doppel-KP: doppelte Spins pro Kauf',twLeute:'Teamwork: nötige Zahl verschiedener Käufer',twSpins:'Teamwork: dreifache Spins pro Kauf',boost:'Super Boost Energie: KP pro Energiekarte',twMin:'Minuten für Teamwork',voteSec:'Sekunden pro Abstimmung'};
 /* Nasse Farbkante je Ort; die Ortsnamen stehen in STD.regs und lassen sich unter „Regeln ändern“ tauschen */
 const ET=4,rg=(e=0)=>(S.et+e)%ET;/* Reise: Kanto, Johto, Hoenn, Sinnoh. Einall ist Reserve. */
 const REG=['#ffd21f','#36b24a','#f0532d','#1f9be0','#e8439a','#ff8a1f'],ort=r=>S.cfg.regs[rg()][1][r],land=()=>S.cfg.regs[rg()][0],KGA=[10,8,5,2];
@@ -299,7 +311,7 @@ team:['Teamwork','Kaufen genug verschiedene Spieler, bevor die Zeit abläuft, z�
   trainer:['Trainer-Kampf','Einen Umschlag wählen. Jeder legt einen Booster nach Wahl zurück. Der nächste neue Käufer ist der Gegner. Danach werden beide Booster geöffnet, mehr KP gewinnt.']};
 
 const clone=o=>JSON.parse(JSON.stringify(o));
-const fresh=()=>({cfg:clone(STD),kp:0,hit:[],order:[0,1,2,3,4,5],pl:{},last:null,sb:0,tf:{},rk:null,ro:null,zt:0,gt:{},wh:null,wr:null,wq:[],nr:0,ak:0,akl:[],st:[],tw:null,bomb:[],bombed:false,log:[],chat:[],fans:[],queue:[],res:[],alt:{},et:0,no:0,base:0,all:{},seen:{},rl:{},dkp:0,frei:{},ar:null,tr:null,um:[],fz:{},av:{}});
+const fresh=()=>({cfg:clone(STD),kp:0,hit:[],order:[0,1,2,3,4,5],pl:{},last:null,sb:0,tf:{},rk:null,ro:null,zt:0,gt:{},wh:null,wr:null,wq:[],nr:0,ak:0,akl:[],st:[],tw:null,bomb:[],bombed:false,log:[],chat:[],fans:[],queue:[],res:[],alt:{},et:0,no:0,base:0,all:{},seen:{},rl:{},dkp:0,frei:{},ar:null,tr:null,um:[],fz:{},av:{},tt:{},twq:[]});
 const demo=()=>{const s=fresh();s.kp=52340;s.hit=[0,1];
   s.pl={'Glurakfan92':{kp:18420,day:4130,u:18420},'MissMauzi':{kp:14260,day:2980,u:4980},'BoosterBen':{kp:9180,day:0,u:2300},'Relaxo_Rudi':{kp:480,day:480,u:480}};
   s.et=s.no=2;s.base=500000;s.all={TaubsiTom:96300,Glurakfan92:88240,MissMauzi:51900,EnteEmil:40150,PummelPaula:33800,SandanSam:27460,BoosterBen:9180,KokowaiKim:8120,MauziMax:5310,RattiRosa:3900,NidoNils:2240,Relaxo_Rudi:480};s.seen={TaubsiTom:1,Glurakfan92:2,MissMauzi:2,EnteEmil:0,PummelPaula:1,SandanSam:0,BoosterBen:2,KokowaiKim:1,MauziMax:0,RattiRosa:1,NidoNils:0,Relaxo_Rudi:2};
@@ -341,7 +353,7 @@ const farben=k=>{const[n,f]=slot(k),t=[0,0,0,0,0,0];S.order.forEach((r,i)=>t[r]=
 function paint(){
   [lv,ink]=farben(shown);world();
   $('total').textContent=F(shown)+' KP'}
-function world(){if(vogel){const[v,w]=farben(vogel.alt);WELT.draw(wg,v,fr,w,rg(),[vogel.x,...farben(S.kp)])}else WELT.draw(wg,lv,fr,ink,rg());S.fans.forEach((f,i)=>{const k=WELT.kids[i%6];wg.drawImage(f.on?k.c:k.g,Math.round(f.x/4)-7,146-(i%3)*4-((fr+i)%2&&f.on?1:0))})}
+function world(){if(vogel){const[v,w]=farben(vogel.alt);WELT.draw(wg,v,fr,w,rg(),[vogel.x,...farben(S.kp)])}else WELT.draw(wg,lv,fr,ink,rg());S.fans.forEach((f,i)=>{const k=WELT.kids[i%6];const da=kommt&&kommt.n==f.n;wg.drawImage(f.on?k.c:k.g,Math.round(da?kommtX(f.x/4):f.x/4)-7,146-(i%3)*4-((da?Math.floor(performance.now()/130):fr+i)%2&&f.on?1:0))})}
 if(!calm)setInterval(()=>{fr^=1;world()},520);
 function glide(){cancelAnimationFrame(anim);const a=shown,b=S.kp,t0=performance.now(),D=calm||Math.abs(b-a)<1?0:vogel?FLUG:1400;
   const f=t=>{const q=D?Math.min(1,(t-t0)/D):1;shown=a+(b-a)*(1-(1-q)**3);paint();if(q<1)anim=requestAnimationFrame(f)};D?anim=requestAnimationFrame(f):(shown=b,paint())}
@@ -351,7 +363,7 @@ const cv=$('fx'),cx=cv.getContext('2d');let ps=[],rings=[],run=0;
 function tick(){cx.clearRect(0,0,cv.width,cv.height);const s=cv.width/1600;
   rings=rings.filter(r=>(r.t+=r.v)<1);for(const r of rings){if(r.t<0)continue;cx.globalAlpha=1;cx.fillStyle=r.c;const q=r.t*1500*s,z=Math.max(1,Math.round(9*(1-r.t))),m=Math.max(12,q*.9|0);for(let i=0;i<m;i++)cx.fillRect(Math.round(r.x*s+Math.cos(i/m*6.283)*q),Math.round(r.y*s+Math.sin(i/m*6.283)*q),z,z)}
   ps=ps.filter(p=>p.l-->0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;if(p.l<14&&p.l%4<2)continue;cx.fillStyle=p.c;const z=Math.max(1,Math.round(p.r*s*1.5));cx.fillRect(Math.round(p.x*s),Math.round(p.y*s),z,z)}
-  cx.globalAlpha=1;if(vogel)flugBild();run=vogel||ps.length||rings.length?requestAnimationFrame(tick):0}
+  cx.globalAlpha=1;if(vogel)flugBild();if(kommt){world();if(performance.now()-kommt.t0>LAUF){kommt=null;world();draw()}}run=vogel||kommt||ps.length||rings.length?requestAnimationFrame(tick):0}
 const go=()=>{if(!run&&!calm)run=requestAnimationFrame(tick)};
 const COL=REG;
 function splash(x,y,n,c){if(!still){melde('splash',x,y,n);KLANG.spiel('splash')}for(let i=0;i<n;i++){const a=Math.random()*6.3,v=3+Math.random()*11;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,g:.38,r:5+Math.random()*15,l:40+R(30),c:c||pick(COL)})}go()}
@@ -595,7 +607,7 @@ function weiter(){const c=S.cfg,z=c.goals[5][0],o={...S,alt:{...S.alt},rl:{...S.
   const neu=S.fz.et?et().map(([n,k])=>[n,k-(S.fz.et.find(x=>x[0]==n)||[0,0])[1]]).filter(x=>x[1]>0):[];
   for(const n of new Set([...etZiel().map(x=>x[0]),...(S.fz.et?[]:Object.keys(stand()))])){o.alt[n]=alt(n)+1;o.rl[n]=(Object.hasOwn(o.rl,n)?o.rl[n]:0)+1}
   const[mq,mav]=mitnehmen(),ende=S.et==ET-1,tage=Object.entries(S.pl).filter(x=>x[1].day>0).map(([n,q])=>[n,q.day]);
-  S={...fresh(),cfg:c,alt:o.alt,rl:ende?{}:o.rl,et:ende?0:S.et+1,no:S.no+1,wh:S.wh,wr:S.wr,wq:S.wq,nr:S.nr,ak:S.ak,akl:S.akl,base:ende?0:S.base+Math.min(S.kp,z),kp:Math.max(0,S.kp-z),all:S.all,seen:S.seen,dkp:S.dkp,sb:S.sb,tf:S.tf,rk:S.rk,ro:S.ro,zt:S.zt,st:S.st,tw:S.tw,bomb:S.bomb,bombed:S.bombed,fans:S.fans,chat:S.chat,log:S.log,id:S.id,frei:S.frei,ar:S.ar,tr:S.tr,um:S.um,queue:mq,av:mav};
+  S={...fresh(),cfg:c,alt:o.alt,rl:ende?{}:o.rl,et:ende?0:S.et+1,no:S.no+1,wh:S.wh,wr:S.wr,wq:S.wq,nr:S.nr,ak:S.ak,akl:S.akl,base:ende?0:S.base+Math.min(S.kp,z),kp:Math.max(0,S.kp-z),all:S.all,seen:S.seen,dkp:S.dkp,sb:S.sb,tf:S.tf,rk:S.rk,ro:S.ro,zt:S.zt,st:S.st,tw:S.tw,bomb:S.bomb,bombed:S.bombed,fans:S.fans,chat:S.chat,log:S.log,id:S.id,frei:S.frei,ar:S.ar,tr:S.tr,um:S.um,queue:mq,av:mav,tt:S.tt,twq:S.twq};
   for(const[n,d]of tage)P(n).day=d;for(const[n,k]of neu)P(n).kp=P(n).u=k;for(const[n,y]of buys)P(n).buy=y;for(const[n,y]of sps)P(n).sp=y;
   shown=0;if(vote&&vote.orte){vote=null;uSave()}say(ende?'Eine neue Reise beginnt':`Etappe ${S.et+1} beginnt: ${land()}`);{const j=Math.min(5,slot(S.kp)[0]);clearTimeout(rT);szene('ort',{neu:true,et:S.et+1,von:S.order[j],nach:S.order[j],w:[...new Set([me(),...rang(S.all).map(x=>x[0])])].slice(0,3),...ortD(j)})}cfg();done()}
 function etappeFragen(){const n=preis().filter(x=>x!='neu').length,e=S.et==ET-1;pop('Nächste Etappe?',`Weiter geht es nach ${S.cfg.regs[rg(1)][0]}.${n?` ${n==1?'Eine offene Verlosung bleibt':n+' offene Verlosungen bleiben'} mit dem jetzigen Lostopf erhalten. Du startest sie später mit dem grünen Knopf.`:''}`,'',[[e?'Neue Reise starten':'Etappe starten',()=>{mark();weiter()}],['Abbrechen']])}
@@ -689,12 +701,40 @@ const figur=n=>{let f=S.fans.find(q=>q.n==n);if(!f){f={n,x:free(),on:false};S.fa
 const blZeit=new Map(),blOk=t=>t.length>1&&t.length<=40&&!/^!|^spla+s+h[\s!.]*$|^[\d\s.!)]+$|https?:|www\.|\w\.(de|com|net|org|tv|gg|io|me|ly)\b/i.test(t);
 function blZeig(n,t){const f=figur(n);blase(n,t.length>80?t.slice(0,79)+'…':t,f.x,S.fans.indexOf(f))}
 function blAuto(n,t){t=t.trim();const f=figur(n);if(S.cfg.blasen!='auto'||vote||!blOk(t)||bls.length>1||bls.some(b=>b.n==n||Math.abs(b.x-f.x)<400)||$('banner').classList.contains('on')||Date.now()-(blZeit.get(n)||0)<2e4)return;blZeit.set(n,Date.now());blZeig(n,t)}
+const stimme=(n,t)=>{if(vote&&!vote.sieg){const v=t.trim().match(/^!?([1-5])[.!)]*$/),i=v?v[1]-1:vote.opt.findIndex(o=>o.toLowerCase()==t.trim().toLowerCase());if(i>=0&&i<vote.opt.length){vote.by.set(n,i);uSave();return true}}return false};
 function chat(n,t){S.chat.unshift([n,t]);S.chat.length=Math.min(40,S.chat.length);
   const f=figur(n);
   if(/spla+s+h/i.test(t)){f.on=true;splash(f.x,560,14);
     if(!S.bombed&&!S.bomb.includes(n)){S.bomb.push(n);if(S.bomb.length>=S.cfg.bombNeed){S.bombed=true;S.kp+=S.cfg.bomb;say(`Farbbombe aus dem Chat: +${F(S.cfg.bomb)} KP`);banner('Farbbombe!');splash(...here(),120)}}}
-  if(vote&&!vote.sieg){const v=t.trim().match(/^!?([1-5])[.!)]*$/),i=v?v[1]-1:vote.opt.findIndex(o=>o.toLowerCase()==t.trim().toLowerCase());if(i>=0&&i<vote.opt.length){vote.by.set(n,i);uSave()}}
+  stimme(n,t);
   blAuto(n,t);done(true)}
+/* Nachricht aus dem echten Twitch-Chat. Ist ein Fenster offen, zählen Stimmen sofort, alles andere wartet, damit „Schließen und zurücknehmen“ nichts verschluckt. */
+let chWart=[];
+function chatEcht(n,t){n=n.slice(0,25);t=t.slice(0,200);if(!frei||$('pop').open){if(frei&&stimme(n,t)){draw();sende()}else chWart=[...chWart.slice(-60),[n,t]];return}chat(n,t)}
+/* ---------- Twitch: Follower, Subs und Cheers ----------
+   Jedes Ereignis kommt in S.twq und wird gefeiert, sobald das Bild frei ist. Welt-KP zählen für niemanden persönlich und geben keine Lose.
+   alle() ändert auch die Stände für „Rückgängig“, damit ein echter Sub nie verloren geht. */
+function alle(f){const g=v=>{const o=JSON.parse(v);o.tt=o.tt||{};o.twq=o.twq||[];f(o);return JSON.stringify(o)};f(S);undo=undo.map(g);if(vorher)vorher=g(vorher)}
+const twText=(e,kp)=>({follow:`${e.n} folgt jetzt!`,sub:`${e.n} hat abonniert!`,gift:`${e.n} verschenkt ${e.z} ${e.z==1?'Sub':'Subs'}!`,cheer:`${e.n} schickt ${F(e.z)} Bits!`})[e.art]+(kp?`\n+${F(kp)} KP für die Welt`:'');
+const twKP=e=>e.art=='sub'?S.cfg.subKP:e.art=='gift'?e.z*S.cfg.subKP:e.art=='cheer'?Math.floor(e.z/100)*S.cfg.bitKP:0;
+function twitchEreignis(art,n,z=1){const e={art,n:String(n||'Anonym').slice(0,25),z:Math.max(1,Math.round(+z||1)),id:Math.random().toString(36).slice(2,9)};
+  alle(o=>{o.twq.push(e);if(art=='follow')o.tt.f=e.n;else if(art=='cheer')o.tt.c=`${e.n} (${F(e.z)})`;else o.tt.s=e.n});save();draw();return e}
+const twFrei=()=>!$('pop').open&&!akt&&!festS&&!RB&&!vote&&!vogel&&flugBis<Date.now()&&zielBis<Date.now()&&!$('banner').classList.contains('on')&&!$('twt').classList.contains('on');
+function twWeiter(){if(STREAM||!frei||!S||!S.twq.length||!twFrei())return;const e=S.twq[0],kp=twKP(e);alle(o=>{const i=o.twq.findIndex(x=>x.id==e.id);if(i<0)return;o.twq.splice(i,1);o.kp+=kp});
+  let x=0;if(e.art!='cheer'||e.n!='Anonym')x=figur(e.n).x;if(e.n!='Anonym')figur(e.n).on=true;say('Twitch: '+twText(e,kp).replace('\n',' '));
+  const gr=e.art=='gift'&&e.z>=5||e.art=='cheer'&&e.z>=1000;check();save();draw();twEff(e.art,twText(e,kp),e.n,gr);glide();if(S.queue.length)setTimeout(next,1700)}
+let kommt=null,twT=0;
+/* Läuft auf jedem Gerät für sich ab, deshalb wird nur dieser eine Aufruf gesendet */
+function twEff(art,t,n,gr){melde('twEff',art,t,n,gr);lokal=true;const b=$('twt'),[a,k]=t.split('\n');b.innerHTML=`<b>${esc(a)}</b>${k?`<span>${esc(k)}</span>`:''}`;b.className='on '+art;clearTimeout(twT);twT=setTimeout(()=>b.className='',5000);
+  if(art=='follow'){KLANG.spiel('folge');if(!calm){kommt={n,t0:performance.now()};draw();go()}}
+  else{KLANG.spiel(art=='cheer'?'bits':'sub');const p=here();still=true;if(gr){gross(S.order[Math.min(5,slot(S.kp)[0])],5000);boom(...p)}else splash(...p,70);still=false}lokal=false}
+const LAUF=2600,kommtX=x=>{const q=Math.min(1,(performance.now()-kommt.t0)/LAUF);return-15+(x+15)*q};
+setInterval(twWeiter,400);
+setInterval(()=>{if(!STREAM&&frei&&chWart.length&&!$('pop').open)for(const[n,t]of chWart.splice(0))chat(n,t)},500);
+/* Verbindung zu Twitch (js/twitch.js), nur in der Regie */
+let twLief=false;function twitchAn(){const T=window.SPLASH_TW;if(twLief||!T)return;twLief=true;$('twan').onclick=()=>T.verbinden();$('twab').onclick=()=>T.trennen();
+  T.start({stand:(art,text)=>{$('tws').textContent=text;$('tws').className=art;$('twan').hidden=art!='aus'&&art!='neu';$('twab').hidden=art=='aus'||art=='fehlt';$('chh').textContent=art=='ok'?'Chat':'Chat (simuliert)';if(art=='ok')auto=0},
+    ereignis:twitchEreignis,chat:chatEcht,follower:n=>{if(n&&!S.tt.f){alle(o=>{o.tt.f=n});done(true)}}})}
 /* Umfrage: vote={frage,opt:[Text],orte:[Ort]|null,by:Name->Antwort,hand:[Stimmen von Hand],end,sieg:null|[Antworten]}.
    sieg mit mehreren Einträgen = Gleichstand, der noch offen ist. Ein Ergebnis bleibt 15 Sekunden stehen, ein Gleichstand bis zur Entscheidung. */
 const UK=KEY+'-umfrage',stimmen=()=>vote.opt.map((_,i)=>vote.hand[i]+[...vote.by.values()].filter(x=>x==i).length);
@@ -772,18 +812,19 @@ function draw(){const c=S.cfg,[n]=slot(S.kp),g=c.goals[n],a=n?c.goals[n-1][0]:0;
       $('kh').textContent=!l.length?'':rest>0?`Noch ${rest} ${rest==1?'Spin':'Spins'} zu drehen. Am besten erst wählen, wenn alle Booster auf dem Tisch liegen.`:tk?'Er bleibt liegen, bis beide dran waren. Die übrigen Booster trägst du ganz normal ein.':b?'Beim Eintragen dieses Boosters wird automatisch gekämpft.':'Alle Booster liegen auf dem Tisch. Klick den gewählten Booster vor dem Auspacken an.'}
     const k=kaempfe(w);$('kzd').hidden=!k.length;$('kzl').textContent=`Dieser Booster kämpft: ${k.map(x=>NAME[x]).join(' und ')}. Wie viele Karten hat er?`;const key=k.length?w+(l[0]?l[0].id:'')+k:'';if(key!=kzNr){kzNr=key;$('kz').value=l[0]&&l[0].ty=='JP'?'5':'10'}
     if(l.length&&l[0].ty)$('kpl').textContent=`KP von ${l[0].t}`}
+  {const z=[['Follower',S.tt.f],['Sub',S.tt.s],['Cheer',S.tt.c]].filter(x=>x[1]);$('twz').hidden=!z.length;$('twz').innerHTML=z.map(([a,b])=>`<div><dt>Letzter ${a}</dt><dd>${esc(b)}</dd></div>`).join('');for(const k of'fsc'){const e=$('tt-'+k);if(e!=document.activeElement)e.value=S.tt[k]||''}}
   $('names').innerHTML=pl.map(([a])=>`<option value="${esc(a)}">`).join('');
-  $('fans').innerHTML=S.fans.map((f,i)=>`<span style="left:${f.x/16}%;top:${(144-(i%3)*7)/1.65}%">${esc(f.n)}</span>`).join('');world();
+  $('fans').innerHTML=S.fans.map((f,i)=>`<span${kommt&&kommt.n==f.n?' class="neu"':''} style="${kommt&&kommt.n==f.n?`animation-delay:${Math.round(kommt.t0-performance.now())}ms;`:''}left:${f.x/16}%;top:${(144-(i%3)*7)/1.65}%">${esc(f.n)}</span>`).join('');world();
   aktivListe();$('exn').textContent=Object.keys(S.alt).length?`Ein Dauer-Los aus früheren Etappen haben: ${Object.keys(S.alt).join(', ')}`:'Noch keine Mitspieler aus früheren Etappen.';
   {const w=S.wh||radVoll(),k=w.reduce((a,b)=>a+b,0);$('bradn').textContent=S.wr?`Gedreht für ${S.wr.n}: ${gedreht().map(w=>w.t).join(', ')}. Jetzt der Reihe nach öffnen und KP eintragen.`:`Noch ${k} von 196 Feldern im Rad. Ab ${c.radNeu} Boostern ist es wieder voll.`}$('ziehen').textContent=S.ak?`Aktionsfeld getroffen! ${S.ak>1?S.ak+' Karten sind offen. ':''}Welche Karte wurde am Tisch gezogen?`:'Klick die Karte an, die am Tisch gezogen wurde.';$('ziehen').className=S.ak?'dran':'';
   $('umauf').textContent=`Umschläge auffüllen (${20-S.um.length} von 20 da)`;$('undo').disabled=!undo.length;$('auto').textContent=auto?'Chat anhalten':'Chat laufen lassen';}
-function cfg(){const c=S.cfg;karten();probeListe();$('cfg').innerHTML=c.goals.map((g,i)=>`<div><label for="g${i}">${i==5?'Finale':'Ziel '+(i+1)}: KP und Preis</label><div class="g"><input id="g${i}" type="number" min="1" value="${g[0]}"><input id="p${i}" value="${esc(g[1])}" maxlength="30" aria-label="Preis ${i+1}"></div></div>`).join('')+c.regs[rg()][1].map((n,i)=>`<div><label for="n${i}">Name von Ort ${i+1}</label><input id="n${i}" value="${esc(n)}" maxlength="16"></div>`).join('')+[['mioPreis','Zusatzpreis bei 1 Million KP']].map(([k,l])=>`<div><label for="t-${k}">${l}</label><input id="t-${k}" value="${esc(c[k])}" maxlength="30"></div>`).join('')+Object.keys(CARDS).map(k=>`<div><label for="s-${k}">Karten im Stapel (0 = Pause): ${CARDS[k][0]}</label><input id="s-${k}" type="number" min="0" max="20" value="${c.stapel[k]}"></div>`).join('')+Object.keys(LABEL).map(k=>`<div><label for="k-${k}">${LABEL[k]}</label><input id="k-${k}" type="number" min="1" value="${c[k]}"></div>`).join('')}
+function cfg(){const c=S.cfg;karten();probeListe();$('cfg').innerHTML=c.goals.map((g,i)=>`<div><label for="g${i}">${i==5?'Finale':'Ziel '+(i+1)}: KP und Preis</label><div class="g"><input id="g${i}" type="number" min="1" value="${g[0]}"><input id="p${i}" value="${esc(g[1])}" maxlength="30" aria-label="Preis ${i+1}"></div></div>`).join('')+c.regs[rg()][1].map((n,i)=>`<div><label for="n${i}">Name von Ort ${i+1}</label><input id="n${i}" value="${esc(n)}" maxlength="16"></div>`).join('')+[['mioPreis','Zusatzpreis bei 1 Million KP']].map(([k,l])=>`<div><label for="t-${k}">${l}</label><input id="t-${k}" value="${esc(c[k])}" maxlength="30"></div>`).join('')+Object.keys(CARDS).map(k=>`<div><label for="s-${k}">Karten im Stapel (0 = Pause): ${CARDS[k][0]}</label><input id="s-${k}" type="number" min="0" max="20" value="${c.stapel[k]}"></div>`).join('')+Object.keys(LABEL).map(k=>`<div><label for="k-${k}">${LABEL[k]}</label><input id="k-${k}" type="number" min="${/^(sub|bit)KP$/.test(k)?0:1}" value="${c[k]}"></div>`).join('')}
 $('cfg').addEventListener('change',e=>{const t=e.target,v=Math.max(1,Math.round(+t.value||0)),c=S.cfg;mark();
   if(t.id.startsWith('s-')){c.stapel[t.id.slice(2)]=Math.min(20,Math.max(0,Math.round(+t.value||0)));S.st=[]}
   else if(t.id[0]=='g'){const i=+t.id[1],lo=i?c.goals[i-1][0]+1:1,hi=i<5?c.goals[i+1][0]-1:1e9;c.goals[i][0]=Math.min(hi,Math.max(lo,v))}
   else if(/^n\d$/.test(t.id))c.regs[rg()][1][+t.id[1]]=t.value.trim()||STD.regs[rg()][1][+t.id[1]];
   else if(t.id.startsWith('t-'))c[t.id.slice(2)]=t.value.trim()||STD[t.id.slice(2)];
-  else if(t.id[0]=='p')c.goals[+t.id[1]][1]=t.value.trim()||'Preis';else c[t.id.slice(2)]=v;
+  else if(t.id[0]=='p')c.goals[+t.id[1]][1]=t.value.trim()||'Preis';else if(/^k-(sub|bit)KP$/.test(t.id))c[t.id.slice(2)]=Math.max(0,Math.round(+t.value||0));else c[t.id.slice(2)]=v;
   S.hit=S.hit.filter(i=>S.kp>=c.goals[i][0]);cfg();done(true)});
 
 /* ---------- Bedienung ---------- */
@@ -807,6 +848,8 @@ act('spin10',()=>{const a=S.kp,n=Object.keys(S.pl).filter(x=>!offen(S.pl[x]));fo
 $('undo').onclick=()=>{if(undo.length){vorher=null;stopp();if(flugBis>Date.now()){flugAus();zielBis=0}zurueck(undo.pop());cfg();save();draw();glide()}};
 $('wheel').onchange=()=>{fill();S.wh=null;save();draw()};$('who').addEventListener('input',draw);$('who').addEventListener('change',()=>sende());{const zeige=t=>{for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t==t);for(const e of document.querySelectorAll('main [data-tab]'))e.classList.toggle('an',e.dataset.tab==t)};$('tabs').onclick=e=>e.target.dataset.t&&zeige(e.target.dataset.t);zeige('spiel')}
 $('lay').onclick=()=>layout(!document.body.classList.contains('sl'));
+for(const k of'fsc')$('tt-'+k).onchange=e=>{const v=e.target.value.trim();alle(o=>{o.tt[k]=v});done(true)};
+$('twsec').addEventListener('click',e=>{const a=e.target.dataset.tw;if(a)twitchEreignis(a,pick(NAMES),{gift:5,cheer:500}[a]||1)});
 $('blm').onchange=()=>{S.cfg.blasen=$('blm').value;if(S.cfg.blasen=='aus')blase();done(true)};$('blx').onclick=()=>blase();
 $('chat').onclick=e=>{const l=e.target.closest('button')?.closest('li'),m=l&&S.chat[[...$('chat').children].indexOf(l)];if(m){blZeig(...m);done(true)}};
 const send=()=>{mark();chat('du_im_chat',$('msg').value.trim()||'Splash');$('msg').value=''};$('send').onclick=send;$('msg').addEventListener('keydown',e=>e.key=='Enter'&&send());
@@ -815,7 +858,7 @@ $('twb').onsubmit=e=>{e.preventDefault();const n=$('twn').value.trim();if(!n||!S
 act('evening',()=>{const t=Object.entries(S.pl).sort((x,y)=>y[1].day-x[1].day)[0];if(t&&t[1].day>0){say(`Champion des Abends: ${t[0]} mit ${F(t[1].day)} KP`);banner('Champion: '+t[0])}for(const q of Object.values(S.pl))q.day=0;S.bomb=[];S.bombed=false;S.dkp=S.sb=0;S.tw=null;done()});
 act('umauf',()=>{S.um=S.tr?[S.tr.u]:[];say('Trainer-Kampf: Alle 20 Umschläge sind wieder da');done(true)});
 $('zero').onclick=etappeFragen;
-$('null').onclick=()=>pop('Alles auf 0?','Reise, Ranglisten und Lose werden geleert, die Regeln bleiben. „Rückgängig“ holt alles zurück.','',[['Alles auf 0',()=>{mark();const c=S.cfg;S=fresh();S.cfg=c;vote=null;uSave();shown=0;say('Neustart bei 0');banner('Alles grau!');cfg();done()}],['Abbrechen']]);
+$('null').onclick=()=>pop('Alles auf 0?','Reise, Ranglisten und Lose werden geleert, die Regeln bleiben. „Rückgängig“ holt alles zurück.','',[['Alles auf 0',()=>{mark();const c=S.cfg,tt=S.tt;S=fresh();S.cfg=c;S.tt=tt;vote=null;uSave();shown=0;say('Neustart bei 0');banner('Alles grau!');cfg();done()}],['Abbrechen']]);
 act('std',()=>{S.cfg=clone(STD);S.hit=S.hit.filter(i=>S.kp>=S.cfg.goals[i][0]);cfg();done(true)});
 const solo=on=>{document.body.classList.toggle('solo',on);scrollTo(0,0)};$('solo').onclick=()=>solo(true);$('back').onclick=()=>STREAM?rolle('regie'):solo(false);
 document.addEventListener('keydown',e=>e.key=='Escape'&&!STREAM&&!$('pop').open&&solo(false));
@@ -923,13 +966,13 @@ function zeig(m){const el=JSON.parse(m.ev),sp=el.filter(e=>e[1]=='stopp').at(-1)
     if(sz.length&&!ersteN){dreht=true;const q=sz.filter((e,i)=>e[2]!='karte'||i==sz.length-1).slice(-3),n=()=>{const e=q.shift();if(e)return spiele(e[2],e[3],n);dreht=false;const x=naechste||m;naechste=null;zeig(x)};if($('pop').open)$('pop').close();return n()}}
   const no=S.no;S={...fresh(),...JSON.parse(m.S)};S.cfg={...clone(STD),...S.cfg};if(ersteN||no!=S.no)shown=ersteN?S.kp:0;
   if(m.ton)tonStell(JSON.parse(m.ton));vote=uLies(m.vote);$('who').value=m.wer;document.body.classList.remove('wartet');draw();glide();
-  const ev=JSON.parse(m.ev),ab=gesehen[m.von]||0;for(const[n,f,...a]of ev)if(n>ab&&!ersteN)({banner,splash,boom,blase,flug,flugAus,gross,klein,klang})[f]?.(...a);gesehen[m.von]=ev.length?ev.at(-1)[0]:ab;
+  const ev=JSON.parse(m.ev),ab=gesehen[m.von]||0;for(const[n,f,...a]of ev)if(n>ab&&!ersteN)({banner,splash,boom,blase,twEff,flug,flugAus,gross,klein,klang})[f]?.(...a);gesehen[m.von]=ev.length?ev.at(-1)[0]:ab;
   const p=JSON.parse(m.pop),war=ersteN;ersteN=false;bild(p,war)}
 function bild(p,war){const d=$('pop');fest(p&&p.sz&&!p.rad?p:null);if(!p||!p.rad)radZu();if(!p||p.sz||p.rad){if(d.open)d.close();if(p&&p.rad){const f=()=>{dreht=false;if(naechste){const m=naechste;naechste=null;zeig(m)}else radBild(p,true)};radBild(p,war,f);dreht=!!(RB&&RB.s)}return}
   $('pt').textContent=p.t;$('px').textContent=p.x;$('pb').replaceChildren();if(!d.open)d.showModal();
   $('name').textContent=p.n||'';if(p.briefe)$('name').innerHTML=`<div class="kacheln">${p.briefe.map(i=>brief(+i)).join('')}</div>`;
   if(p.k){const k=document.createElement('div');k.className='kacheln';k.append(...p.k.map(([t,z])=>{const e=document.createElement('span');e.textContent=t;e.className=z?'zu':'';return e}));$('name').append(k)}}
-function los1(){if(!frei){frei=true;document.querySelector('main').inert=$('lauf').inert=false;if(S.queue.length)setTimeout(next,600)}lage()}
+function los1(){if(!frei){frei=true;document.querySelector('main').inert=$('lauf').inert=false;if(S.queue.length)setTimeout(next,600)}lage();if(!STREAM)twitchAn()}
 /* Nur die Regie meldet sich an. Die Stream-Ansicht darf ohne Anmeldung mitlesen, schreiben darf nur das Regie-Konto (Regeln der Datenbank). */
 function anmelden(N){return new Promise(fertig=>{const d=$('login'),f=$('lform');let drin=false,da=false;
   N.nutzer(u=>{da=!!u;if(u){if(d.open)d.close();$('abm').hidden=false;if(!drin){drin=true;fertig()}}else if(drin)location.reload();else if(!d.open)d.showModal()});
@@ -942,7 +985,7 @@ async function verbinde(){
   const ohne=()=>{if(netz=='start'){netz='lokal';if(STREAM)$('warte').textContent='Keine Verbindung zur Regie';los1()}};
   const NETZ=window.SPLASH_NETZ;if(!NETZ)return ohne();
   document.querySelector('main').inert=$('lauf').inert=true;if(!STREAM)await anmelden(NETZ);
-  lage();const t=setTimeout(ohne,10000);let db=null;try{db=NETZ.db()}catch(e){console.error(e)}
+  lage();const t=setTimeout(ohne,10000);let db=null;try{db=await NETZ.db()}catch(e){console.error(e)}
   if(!db){clearTimeout(t);return ohne()}
   const stand0=JSON.stringify(S),dS=db.doc('live/stream'),dR=db.doc('live/regie');let erst=true,vor='';dStream=dS;
   NETZ.verbunden(an=>{if(netz=='ok'&&!an||netz=='fehler'&&an){netz=an?'ok':'fehler';lage()}});
