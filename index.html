@@ -273,14 +273,14 @@ let calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Regeln: alles hier ist leicht änderbar ---------- */
 const STD={stapel:{safe:4,dkp:2,team:2,boost:3,farbrad:3,risk:3,rocket:3,wild:3,special:2,arena:1,zahltag:1,trainer:0,wahl:0},
-  goals:[[15000,'Mini-Tin'],[40000,'3er-Blister'],[85000,'TTB'],[125000,'3er-Blister'],[175000,'TTB'],[250000,'Display']],
+  goals:[[15000,'Mini-Tin'],[40000,'3er-Blister'],[85000,'ex-Kollektion'],[125000,'Booster-Bundle'],[175000,'TTB'],[250000,'Display']],
   regs:[['Kanto',['Alabastia','Vertania-Wald','Marmoria City','Orania City','Saffronia City','Indigo Plateau']],
     ['Johto',['Neuborkia','Steineichenwald','Ebenholz City','Oliviana City','Dukatia City','Silberberg']],
     ['Hoenn',['Wurzelheim','Blütenburgwald','Metarost City','Graphitport City','Malvenfroh City','Prachtpolis City']],
     ['Sinnoh',['Zweiblattdorf','Ewigwald','Erzelingen','Fleetburg','Jubelstadt','Pokémon Liga']],
     ['Einall',['Avenitia','Ewigenwald','Wendelberg','Marea City','Stratos City','Pokémon Liga']]],
   kgaSpins:10,mioPreis:'Display (DE oder JP)',
-  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200};
+  chase:10000,bomb:500,bombNeed:10,safe:500,ball3:100,ball4:500,ball5:1500,ballM:10000,ro10:800,ro5:400,roFlucht:500,ar10:1200,ar5:600,lotStep:1000,dkpBuys:2,dkpSpins:10,twLeute:2,twSpins:5,boost:200,twMin:2,voteSec:60,ztMin:2,ztProz:10,radSek:4,radV:2,radNeu:3,radModus:'direkt',blasen:'auto',subKP:500,bitKP:200,leiter:2};
 const LABEL={subKP:'Twitch: Welt-KP pro Sub (0 = keine)',bitKP:'Twitch: Welt-KP pro 100 Bits (0 = keine)',radNeu:'Booster-Rad: wieder voll ab so vielen Boostern',ztMin:'Zahltag: Minuten',ztProz:'Zahltag: Rabatt in Prozent',ro10:'Team Rocket: Ziel mit 10 Karten',ro5:'Team Rocket: Ziel mit 5 Karten',roFlucht:'Team Rocket: Kosten der Flucht',ball3:'Pokéball (3 Würfel): Kosten',ball4:'Superball (4 Würfel): Kosten',ball5:'Hyperball (5 Würfel): Kosten',ballM:'Meisterball: Kosten',ar10:'Arena: Ziel mit 10 Karten',ar5:'Arena: Ziel mit 5 Karten',kgaSpins:'KGA: Gratis-Spins für den Gewinner',chase:'KP pro Chase-Karte',bomb:'KP der Farbbombe',bombNeed:'Zuschauer für die Farbbombe',safe:'KP bei „Sichere Punkte“',lotStep:'Eigene KP pro Punkte-Los',dkpBuys:'Doppel-KP: Zahl der neuen Käufe',dkpSpins:'Doppel-KP: doppelte Spins pro Kauf',twLeute:'Teamwork: nötige Zahl verschiedener Käufer',twSpins:'Teamwork: dreifache Spins pro Kauf',boost:'Super Boost Energie: KP pro Energiekarte',twMin:'Minuten für Teamwork',voteSec:'Sekunden pro Abstimmung'};
 /* Nasse Farbkante je Ort; die Ortsnamen stehen in STD.regs und lassen sich unter „Regeln ändern“ tauschen */
 const ET=4,rg=(e=0)=>(S.et+e)%ET;/* Reise: Kanto, Johto, Hoenn, Sinnoh. Einall ist Reserve. */
@@ -316,6 +316,8 @@ const demo=()=>{const s=fresh();s.kp=52340;s.hit=[0,1];
   s.pl={'Glurakfan92':{kp:18420,day:4130,u:18420},'MissMauzi':{kp:14260,day:2980,u:4980},'BoosterBen':{kp:9180,day:0,u:2300},'Relaxo_Rudi':{kp:480,day:480,u:480}};
   s.et=s.no=2;s.base=500000;s.all={TaubsiTom:96300,Glurakfan92:88240,MissMauzi:51900,EnteEmil:40150,PummelPaula:33800,SandanSam:27460,BoosterBen:9180,KokowaiKim:8120,MauziMax:5310,RattiRosa:3900,NidoNils:2240,Relaxo_Rudi:480};s.seen={TaubsiTom:1,Glurakfan92:2,MissMauzi:2,EnteEmil:0,PummelPaula:1,SandanSam:0,BoosterBen:2,KokowaiKim:1,MauziMax:0,RattiRosa:1,NidoNils:0,Relaxo_Rudi:2};
   s.log=['Beispielstand geladen: 52.340 KP in Etappe 3'];s.fans=['karpadorKarl','sammelSusi','nachtara_x'].map((n,i)=>({n,x:182+i*224,on:i<2}));s.bomb=['karpadorKarl','sammelSusi'];s.alt={Glurakfan92:2,MissMauzi:1,TaubsiTom:2,EnteEmil:1,PummelPaula:1,SandanSam:1,KokowaiKim:1,MauziMax:1,RattiRosa:1,NidoNils:1};s.rl={...s.alt};s.res=[['Glurakfan92',1730],['MissMauzi',820],['Relaxo_Rudi',480]];return s};
+/* Fehlende Regeln ergänzen. Alte Spielstände bekommen einmalig die Preisleiter mit nur einer TTB, außer das Ziel ist schon geschafft oder der Preis war von Hand geändert. */
+function regeln(){const c=S.cfg,n={...clone(STD),...c};if(c.leiter!=2){[[2,85000,'TTB'],[3,125000,'3er-Blister']].forEach(([i,k,p])=>{if(n.goals[i][0]==k&&n.goals[i][1]==p&&!S.hit.includes(i))n.goals[i][1]=STD.goals[i][1]});n.leiter=2}S.cfg=n}
 const KEY='fgg-proto-1';
 let frei=false,S,undo=[],wheel=[],vote=null,auto=0,shown=0,lv=[0,0,0,0,0,0],anim=0;
 /* Rolle dieses Geräts: Die Adresse mit ?stream zeigt nur an, alles andere ist die Regie */
@@ -561,7 +563,7 @@ function aufloesen(weiter){const f=ok=>()=>{S.rk.ok=ok;szene('tipp',{n:S.rk.n,ok
 /* ---------- Fenster und Verlosung ---------- */
 /* vorher = Stand vor dem Klick, der das Fenster geöffnet hat. Das X stellt ihn wieder her. */
 let vorher=null,ausQ=false;
-const zurueck=v=>{const d=S.cfg.radSek;S=JSON.parse(v);S.cfg.radSek=d};
+const zurueck=v=>{const d=S.cfg.radSek;S=JSON.parse(v);regeln();S.cfg.radSek=d};
 function zuX(){const q=ausQ,v=q?null:vorher,rad=RAD&&RAD();vorher=null;if(v){zurueck(v);if(undo.at(-1)==v)undo.pop();cfg()}else if(rad&&rad.sieg)say(`Rad geschlossen, das Ergebnis „${rad.sieg}“ zählt nicht`);stopp();$('pop').close();save();draw();glide()}
 function stopp(){melde('stopp');clearTimeout(szT);akt=null;festS=null;zeigeSz();radZu()}
 $('popx').onclick=zuX;
@@ -865,7 +867,7 @@ document.addEventListener('keydown',e=>e.key=='Escape'&&!STREAM&&!$('pop').open&
 
 layout(innerWidth>640);
 function boot(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  S=s&&s.cfg&&s.pl?{...fresh(),...s,cfg:{...clone(STD),...s.cfg}}:demo();if(s&&s.cfg&&!s.cfg.radV&&S.cfg.radSek==7)S.cfg.radSek=STD.radSek;
+  S=s&&s.cfg&&s.pl?{...fresh(),...s}:demo();regeln();if(s&&s.cfg&&!s.cfg.radV&&S.cfg.radSek==7)S.cfg.radSek=STD.radSek;
   if(s&&s.cfg&&s.pl&&!s.all){/* Stand vor den Etappen */S.all=Object.fromEntries(Object.entries(S.pl).map(([n,q])=>[n,q.kp]));S.seen=Object.fromEntries(Object.keys(S.pl).map(n=>[n,0]));S.rl={};S.cfg.dkpSpins=STD.dkpSpins;if(S.hit.includes(5))S.queue.push('kga','neu')}for(const q of Object.values(S.pl))if(Array.isArray(q.sp))delete q.sp;delete S.cfg.names;delete S.cfg.arStep;delete S.arN;delete S.cfg.kgaPreis;delete S.cfg.allPreis;if(['Ultra-Premium-Kollektion','Display','DE-Display'].includes(S.cfg.mioPreis))S.cfg.mioPreis=STD.mioPreis;S.queue=S.queue.filter(x=>x!='all');
   if(s&&s.cfg&&s.pl&&!s.cfg.stapel){if(S.cfg.goals[5][0]==200000)S.cfg.goals=clone(STD.goals);S.et=Math.min(S.et,ET-1);S.base=S.et*S.cfg.goals[5][0];S.st=[]}
   if(s&&s.cfg&&!('twLeute' in s.cfg)){S.cfg.twMin=STD.twMin;S.cfg.twSpins=STD.twSpins;S.tw=null}delete S.dbl;if(S.wr&&!S.wr.nr)S.wr.nr=S.nr=(S.nr||0)+1;
@@ -952,7 +954,7 @@ async function raussenden(){while(offenS){offenS=false;const m={von:ICH,nr:++nr,
 function lage(){const v=$('verb'),da=quit==ICH+':'+nr;if(da&&!mitS){mitS=true;tonStell({})}v.className=netz=='ok'&&da?'ok':netz=='fehler'?'weg':'';
   v.textContent=netz=='start'?'Verbinde …':netz=='lokal'?'Nur auf diesem Gerät, keine Verbindung':netz=='fehler'?'Verbindung gestört, wird erneut versucht':da?'Stream-Ansicht ist verbunden':!quit?'Online, noch keine Stream-Ansicht offen':'Online, warte auf die Stream-Ansicht'}
 /* Regie: Stand eines anderen Regie-Geräts übernehmen, „Rückgängig“ holt den alten zurück */
-function nimm(m,erst){if(!erst)mark();if(m.ton)tonStell(JSON.parse(m.ton));const no=S.no,alt=JSON.stringify(S.cfg);S={...fresh(),...JSON.parse(m.S)};S.cfg={...clone(STD),...S.cfg};if(erst||no!=S.no)shown=erst?S.kp:0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+function nimm(m,erst){if(!erst)mark();if(m.ton)tonStell(JSON.parse(m.ton));const no=S.no,alt=JSON.stringify(S.cfg);S={...fresh(),...JSON.parse(m.S)};regeln();if(erst||no!=S.no)shown=erst?S.kp:0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   if(alt!=JSON.stringify(S.cfg)&&!$('cfg').contains(document.activeElement))cfg();if(erst&&m.wer)$('who').value=m.wer;draw();erst?paint():glide()}
 /* Stream: Stand, Effekte und Fenster zeigen. Dreht sich gerade ein Rad, wartet die nächste Nachricht. */
 let gesehen={},ersteN=true,dreht=false,naechste=null;
@@ -964,7 +966,7 @@ function zeig(m){const el=JSON.parse(m.ev),sp=el.filter(e=>e[1]=='stopp').at(-1)
   if(dreht){naechste=m;const a=akt;if(a&&a.typ=='karte'&&!a.kurz&&el.length&&el.at(-1)[0]>(szSeen[m.von]||0)){a.kurz=1;setTimeout(()=>{if(akt==a)a.ende()},Math.max(0,6000-(performance.now()-a.t0)))}return}
   {const ab=szSeen[m.von]||0,l=JSON.parse(m.ev),sz=l.filter(e=>e[0]>ab&&e[1]=='szene');if(l.length)szSeen[m.von]=l.at(-1)[0];
     if(sz.length&&!ersteN){dreht=true;const q=sz.filter((e,i)=>e[2]!='karte'||i==sz.length-1).slice(-3),n=()=>{const e=q.shift();if(e)return spiele(e[2],e[3],n);dreht=false;const x=naechste||m;naechste=null;zeig(x)};if($('pop').open)$('pop').close();return n()}}
-  const no=S.no;S={...fresh(),...JSON.parse(m.S)};S.cfg={...clone(STD),...S.cfg};if(ersteN||no!=S.no)shown=ersteN?S.kp:0;
+  const no=S.no;S={...fresh(),...JSON.parse(m.S)};regeln();if(ersteN||no!=S.no)shown=ersteN?S.kp:0;
   if(m.ton)tonStell(JSON.parse(m.ton));vote=uLies(m.vote);$('who').value=m.wer;document.body.classList.remove('wartet');draw();glide();
   const ev=JSON.parse(m.ev),ab=gesehen[m.von]||0;for(const[n,f,...a]of ev)if(n>ab&&!ersteN)({banner,splash,boom,blase,twEff,flug,flugAus,gross,klein,klang})[f]?.(...a);gesehen[m.von]=ev.length?ev.at(-1)[0]:ab;
   const p=JSON.parse(m.pop),war=ersteN;ersteN=false;bild(p,war)}
