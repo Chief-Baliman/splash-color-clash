@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "live": {
+      "regie": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === 'HIER-DEINE-NUTZER-ID'",
+        ".validate": "newData.hasChildren(['von', 'nr', 'S'])"
+      },
+      "stream": {
+        ".read": true,
+        ".write": "newData.exists()",
+        "q": { ".validate": "newData.isString() && newData.val().length < 60" },
+        "$rest": { ".validate": false }
+      }
+    }
+  }
+}

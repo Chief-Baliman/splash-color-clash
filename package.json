@@ -1,0 +1,8 @@
+{
+  "name": "splash-color-clash",
+  "private": true,
+  "scripts": {
+    "bau": "esbuild quelle/netz.js --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=js/netz.js"
+  },
+  "devDependencies": { "esbuild": "^0.28.2", "firebase": "^13.5.1" }
+}
